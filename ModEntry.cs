@@ -4,37 +4,44 @@ using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewModdingAPI.Utilities;
 using StardewValley;
+using HarmonyLib;
 
-namespace YourProjectName
+namespace SpousesHaveStandards
 {
-    /// <summary>The mod entry point.</summary>
     internal sealed class ModEntry : Mod
     {
-        /*********
-        ** Public methods
-        *********/
-        /// <summary>The mod entry point, called after the mod is first loaded.</summary>
-        /// <param name="helper">Provides simplified APIs for writing mods.</param>
+        public static string UniqueID = null!;
+        
         public override void Entry(IModHelper helper)
         {
-            helper.Events.Input.ButtonPressed += this.OnButtonPressed;
+            ModEntry.UniqueID = this.ModManifest.UniqueID;
+            ModPatches.monitor = this.Monitor;
+            var harmony = new Harmony(ModEntry.UniqueID);
+
+            harmony.Patch(
+               original: AccessTools.Method(typeof(NPC), nameof(NPC.tryToReceiveActiveObject)),
+               prefix: new HarmonyMethod(typeof(ModPatches), nameof(ModPatches.NPC_tryToReceiveActionObject_Prefix))
+            );
+            
+            helper.Events.Content.AssetRequested += this.OnAssetRequested;
         }
-
-
-        /*********
-        ** Private methods
-        *********/
-        /// <summary>Raised after the player presses a button on the keyboard, controller, or mouse.</summary>
-        /// <param name="sender">The event sender.</param>
-        /// <param name="e">The event data.</param>
-        private void OnButtonPressed(object? sender, ButtonPressedEventArgs e)
+        
+        public void OnAssetRequested(object sender, AssetRequestedEventArgs e)
         {
-            // ignore if player hasn't loaded a save yet
-            if (!Context.IsWorldReady)
-                return;
+            if (e.Name.IsEquivalentTo($"Mods/{ModEntry.UniqueID}/Standards"))
+            {
+                // key can be * or npc id
+                Dictionary<string, Standard> standards = new()
+                {
+                    // ["Abigail"] = new Standard()
+                    // {
+                    //     Query = "!IS_HOST",
+                    //     RejectionDialogueKey = "Strings\\StringsFromCSFiles:NPC.cs.4118"
+                    // }
+                };
 
-            // print button presses to the console window
-            this.Monitor.Log($"{Game1.player.Name} pressed {e.Button}.", LogLevel.Debug);
+                e.LoadFrom(() => standards, AssetLoadPriority.Exclusive);
+            }
         }
     }
 }
