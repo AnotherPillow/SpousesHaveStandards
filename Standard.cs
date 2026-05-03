@@ -7,7 +7,7 @@ public class Standard
     /// </summary>
     public string Query { get; set; } = "";
     /// <summary>
-    /// Optional. If unspecified will default to vanilla generic rejection (Strings\\StringsFromCSFiles:NPC.cs.3962)
+    /// Optional. If unspecified will default to vanilla generic rejection (Strings\\StringsFromCSFiles:NPC.cs.3972)
     /// </summary>
-    public string? RejectionDialogueKey { get; set; } = "";
+    public string? RejectionDialogueKey { get; set; } = null;
 }

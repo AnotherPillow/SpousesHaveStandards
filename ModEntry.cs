@@ -30,15 +30,7 @@ namespace SpousesHaveStandards
         {
             if (e.Name.IsEquivalentTo($"Mods/{ModEntry.UniqueID}/Standards"))
             {
-                // key can be * or npc id
-                Dictionary<string, Standard> standards = new()
-                {
-                    // ["Abigail"] = new Standard()
-                    // {
-                    //     Query = "!IS_HOST",
-                    //     RejectionDialogueKey = "Strings\\StringsFromCSFiles:NPC.cs.4118"
-                    // }
-                };
+                Dictionary<string, Standard> standards = new() { };
 
                 e.LoadFrom(() => standards, AssetLoadPriority.Exclusive);
             }
