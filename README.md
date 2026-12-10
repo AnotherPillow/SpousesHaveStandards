@@ -10,7 +10,7 @@ Download it from [nexus](https://nexusmods.com/stardewvalley/mods/45772) and ins
 
 ### Modders
 
-An example mod that can be referenced is [BarnGate](https://insert-link-here)
+An example mod that can be referenced is [BarnGate](https://www.nexusmods.com/stardewvalley/mods/45773)
 
 Patch `Mods/Pillow.SpousesHaveStandards/Standards` to add a key with either your npc id (e.g. `Sebastian` or `VoidWitchCult.CP.TheFishmongerNPC_TheFishmonger`), to target a specific NPC or a asterisk (`*`) to target all NPCs.
 
